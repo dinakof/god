@@ -575,7 +575,7 @@ function vTasks(){
   ts=ts.filter(t=>st==='all'||(st==='open'?!t.done:tstat(t)===st));
   const groups=[];
   sortedProjects().forEach(p=>{const g=ts.filter(t=>t.project===p.id).sort(sortByStep);if(g.length)groups.push({p,g})});
-  const none=ts.filter(t=>!t.project||!S.projects[t.project]).sort(sortTasks); if(none.length)groups.push({p:null,g:none});
+  const none=ts.filter(t=>!t.project||!S.projects[t.project]).sort(sortTasks); if(none.length)groups.unshift({p:null,g:none});
   return `<div class="row between"><h2>משימות</h2><div class="row">${voiceBtn()}<button class="btn" data-act="new-task">+ משימה</button></div></div>
   <div class="card filters">
     ${ownerChips()}${domChips()}
