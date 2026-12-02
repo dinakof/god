@@ -420,10 +420,11 @@ function dayItems(d){
   const b=doneOn(d).filter(t=>own(t.owner)).map(t=>({k:'t',ts:t.doneAt,t}));
   return [...a,...b].sort((x,y)=>x.ts-y.ts);
 }
+const sentLines=t=>String(t||'').split(/\n+|(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean).map(esc).join('<br>');
 function dayItemRow(it){
   if(it.k==='t'){const t=it.t,dm=DM[t.domain]||DM.admin;return `<li class="task done" style="--c:${dm.c}"><span style="color:var(--ok);font-weight:700">✓</span><div><div class="ttl" style="text-decoration:none;color:inherit">${esc(t.title)}</div><div class="meta"><span class="tag">משימה שסומנה</span>${t.owner?`<span class="tag own">${esc(t.owner)}</span>`:''}${dtag(t.domain)}${t.project?`<span>${esc(pname(t.project))}</span>`:''}</div></div><span></span></li>`}
   const e=it.e,dm=DM[e.domain]||DM.admin;
-  return `<li class="task" style="--c:${dm.c}"><span style="color:var(--accent);font-weight:700">●</span><div><div class="ttl">${esc(e.text)}</div><div class="meta">${e.who?`<span class="tag own">${esc(e.who)}</span>`:''}${e.domain?dtag(e.domain):''}${e.project?`<span>${esc(pname(e.project))}</span>`:''}${e.minutes?`<span class="num">${e.minutes} דק׳</span>`:''}</div></div>
+  return `<li class="task" style="--c:${dm.c}"><span style="color:var(--accent);font-weight:700">●</span><div><div class="ttl" style="line-height:1.6">${sentLines(e.text)}</div><div class="meta">${e.who?`<span class="tag own">${esc(e.who)}</span>`:''}${e.domain?dtag(e.domain):''}${e.project?`<span>${esc(pname(e.project))}</span>`:''}${e.minutes?`<span class="num">${e.minutes} דק׳</span>`:''}</div></div>
     <div class="acts"><button class="icon" data-act="edit-day" data-id="${e.id}" aria-label="עריכה">✎</button></div></li>`;
 }
 function quickDayForm(d,idp){
